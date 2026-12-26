@@ -1,53 +1,212 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F8F5EE"><link rel="icon" href="data:,"><title>同日生 · Same Day Alive</title>
-<style>
-:root{--paper:#f8f5ee;--ink:#181614;--muted:#6e655e;--red:#b9382c;--green:#2f6f5e;--line:#d8d1c5;--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-*{box-sizing:border-box}body{margin:0}main{max-width:820px;width:calc(100% - 44px);margin:auto}header,.row,.tools,.stats,.languages{display:flex;align-items:center}header{justify-content:space-between;border-bottom:1px solid var(--ink);padding:20px 0 14px}.brand{font: bold 22px var(--serif);display:flex;align-items:center;gap:10px}.brand svg{color:var(--red)}.languages{gap:4px;color:var(--muted)}button,input{font:inherit;color:inherit}button{cursor:pointer}.languages button{border:0;background:none;padding:4px;font-size:13px;color:var(--muted)}.languages button[aria-pressed=true]{color:var(--ink);font-weight:bold;text-decoration:underline;text-underline-offset:5px}.hero{position:relative;padding:44px 0 30px}.kicker{font:600 11px/1.5 system-ui;letter-spacing:.16em;color:var(--red)}h1,h2,h3,p{margin:0}h1{position:relative;font:600 clamp(35px,6.2vw,60px)/1.18 var(--serif);letter-spacing:-.045em;margin:16px 0}.intro{color:var(--muted);max-width:75%}.globe{position:absolute;width:23%;right:1%;top:18%;color:#897961;pointer-events:none}.tools{border-block:1px solid var(--line);padding:15px 0;gap:12px;flex-wrap:wrap}.tools label{font-weight:600;font-size:13px}input{border:1px solid #bcb3a5;border-radius:4px;background:transparent;padding:5px 8px;min-width:0}.years{display:flex;gap:5px;flex-wrap:wrap}.years button{border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--muted);font:13px Georgia;padding:5px 10px}.years button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.stats{align-items:stretch;margin:28px 0 18px}.stat{width:50%}.stat+.stat{padding-left:6%;border-left:1px solid var(--line)}.stat strong{display:block;font:normal clamp(36px,7vw,69px)/1.15 var(--serif);letter-spacing:-.05em;font-variant-numeric:tabular-nums}.stat:last-child strong,.rate{color:var(--green)}.caption{font-size:14px;color:var(--muted)}.live{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;color:var(--muted)}.live b{color:var(--red)}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none;animation:pulse 2.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px #b9382c15}}@media(prefers-reduced-motion:reduce){.dot{animation:none}}
-section.chart,section.cards{border-top:1px solid var(--ink);margin-top:25px;padding-top:16px}h2{font:600 24px/1.4 var(--serif)}.row{justify-content:space-between;gap:8px}.legend{color:var(--muted);font-size:12px}.legend:before{content:"";display:inline-block;width:20px;border-top:2px solid var(--red);vertical-align:middle;margin-right:6px}#plot{width:100%;height:245px;display:block;touch-action:pan-y}#plot text{font:11px system-ui;fill:var(--muted)}#plot .tag{fill:white;font-weight:600}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 24px}.card{border:1px solid var(--line);border-radius:5px;padding:16px 18px}.card h3{font:500 13px system-ui;color:var(--muted);margin-bottom:6px}.card strong{font:normal 29px var(--serif)}.card small{display:block;color:var(--muted)}.quote{background:#e8ede4;color:var(--green);font:18px/1.6 var(--serif);display:flex;align-items:center}.share{background:var(--ink);color:var(--paper);border:0;border-radius:4px;padding:10px 18px}.toast{margin-left:10px;color:var(--green)}details{margin:24px 0 36px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}summary{cursor:pointer}details p{padding-top:8px}button:focus-visible,input:focus-visible,svg:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-@media(max-width:540px){main{width:calc(100% - 32px)}.hero{padding:28px 0 22px}.globe{width:24%;top:19%;right:0}.intro{max-width:100%;font-size:14px}.years{width:100%}.stat+.stat{padding-left:5%}.caption{font-size:12px}.card{padding:12px}.quote{font-size:16px}.grid{gap:8px}.legend{font-size:10px}#plot{height:215px}html[lang=en] h1{font-size:34px;max-width:78%}}
-</style>
-<main><header><div class="brand"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="14" cy="14" r="12"/><ellipse cx="14" cy="14" rx="6" ry="12"/><path d="M2 14h24M4 8q10 4 20 0M4 20q10-4 20 0"/></svg><span data-zh="同日生" data-en="Same Day Alive"></span></div><div class="languages"><button id="zh">中文</button> / <button id="en">EN</button></div></header>
-<div class="hero"><div class="kicker" data-zh="人口手记　/　第一辑" data-en="POPULATION NOTES　/　VOL. 01"></div><svg class="globe" viewBox="0 0 180 135" aria-hidden="true"><g transform="translate(90 65) rotate(-23)" fill="none" stroke="currentColor" stroke-width=".85"><circle r="52"/><ellipse rx="35" ry="52"/><ellipse rx="16" ry="52"/><ellipse rx="52" ry="11"/><path d="M-46-24q46 19 92 0M-46 24q46 19 92 0M-34-39q34 12 68 0M-34 39q34 12 68 0"/><ellipse rx="80" ry="17" transform="rotate(-8)" stroke="#b9382c"/><circle cx="76" cy="-17" r="3" fill="#b9382c" stroke="none"/></g></svg><h1><span data-zh="与你同日出生的人，" data-en="Born on the same day."></span><br><span data-zh="今天还有多少在世？" data-en="How many are still here?"></span></h1><p class="intro" data-zh="从一个生日出发，看看与你一起走到今天的人。" data-en="Trace the lives that began on the day yours did."></p></div>
-<div class="tools"><label for="dob" data-zh="你的生日" data-en="Your birthday"></label><input id="dob" type="date" min="1940-01-01" value="1995-05-15" required><div class="years" id="years"></div></div>
-<div class="stats"><div class="stat"><div class="caption" data-zh="当日全球出生人数" data-en="Born worldwide that day"></div><strong id="born"></strong><small data-zh="人 · 估算" data-en="people · estimated"></small></div><div class="stat"><div class="caption" data-zh="此刻估算仍在世" data-en="Estimated alive today"></div><strong id="alive"></strong><small class="rate" id="rate"></small></div></div><div class="live"><i class="dot"></i><span id="loss"></span></div>
-<section class="chart"><div class="row"><h2 data-zh="同日生存曲线" data-en="Cohort survival curve"></h2><span class="legend" data-zh="队列存活率" data-en="Cohort survival"></span></div><svg id="plot" tabindex="0" role="img"></svg></section>
-<section class="cards"><h2 data-zh="同行的生命刻度" data-en="A life in milestones"></h2><div class="grid"><div class="card"><h3 data-zh="你已走过" data-en="Time lived"></h3><strong id="days"></strong><small id="hours"></small></div><div class="card"><h3 data-zh="已离世的同期伙伴" data-en="Cohort members lost"></h3><strong id="lost"></strong></div><div class="card"><h3 data-zh="估算中位余寿" data-en="Median remaining lifetime"></h3><strong id="remain"></strong><small data-zh="全球均值参考" data-en="Global population reference"></small></div><div class="card quote" data-zh="你每活多一年，都在和世界上越来越小的一群人同行。" data-en="With each passing year, a smaller circle of people shares your first day."></div></div></section>
-<button class="share" id="share" data-zh="复制分享文案 ↗" data-en="Copy to share ↗"></button><span class="toast" role="status" id="toast"></span><details><summary data-zh="这些数字是怎样估算的？" data-en="How are these figures estimated?"></summary><p data-zh="按联合国《世界人口展望》（UN WPP）量级近似全球年度出生数，年份间线性插值，再除以 365.25。按出生年份设定婴幼儿风险，并以 Gompertz–Makeham 风格的分年龄死亡风险估算队列存活。模型在表外沿用最近年份参数。今日减少量为一整天的期望值；中位余寿指已活到当前年龄的人中，预计一半还能再活的年数。数字每秒重算，取整后可能长时间相同。模型未区分地区与性别，并非实时户籍统计或个人寿命预测，仅供科普参考。" data-en="Annual births approximate the scale of the UN World Population Prospects (WPP). We interpolate between years and divide by 365.25. Cohort-specific early mortality and a Gompertz–Makeham-style age hazard approximate survival. Beyond the table we hold the nearest parameters constant. Daily losses are full-day expectations. Median remaining lifetime is the time until half of today's survivors remain. Estimates refresh every second and rounded counts may stay unchanged for hours. This educational model pools regions and sexes. It is neither a live registry nor a personal forecast."></p></details></main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id), day=86400000, year=365.25*day;
-const births=[[1940,82],[1950,97],[1960,108],[1970,121],[1980,125],[1985,132],[1990,138],[1995,133],[2000,132],[2005,134],[2010,139],[2015,141],[2020,135],[2026,132]];
-function interp(table,y){for(let i=1;i<table.length;i++){const [x,v]=table[i],[p,q]=table[i-1];if(y<=x)return q+(v-q)*Math.max(0,(y-p)/(x-p));}return table.at(-1)[1];}
-function survival(a,y){const infant=interp([[1940,.81],[1950,.85],[1990,.94],[2005,.96],[2026,.975]],y);
-const mid=interp([[1940,63],[1950,70],[1990,76],[2005,80],[2026,83]],y);
-const base=t=>-Math.log(infant)*(-Math.expm1(-5*t))+.0007*t;
-return Math.exp(-base(a)-(Math.LN2-base(mid))*Math.expm1(.09*a)/Math.expm1(.09*mid));}
-let english=false,date=$('dob').value,hover=null,age=0,y=1995,count=0,living=0,timer;
-const tr=(cn,en)=>english?en:cn, fmt=n=>Math.round(n).toLocaleString('en-US');
-const localISO=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-function refresh(){const now=new Date();$('dob').max=localISO(now);const elapsed=Math.max(0,now-new Date(date+'T00:00:00'));age=elapsed/year;y=Number(date.slice(0,4));count=Math.round(interp(births,y)*1e6/365.25);const s=survival(age,y);living=Math.round(count*s);
-$('born').textContent=fmt(count);$('alive').textContent=fmt(living);$('rate').textContent=tr('存活率 ','Survival ')+(100*s).toFixed(2)+'%';
-const todayAge=Math.max(0,(new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(date+'T00:00:00'))/year);
-const loss=count*(survival(todayAge,y)-survival(todayAge+1/365.25,y));
-$('loss').innerHTML=tr('仅今天，全球与你同日出生的人预计减少约 <b>'+fmt(loss)+'</b> 人。','Today, your birth cohort is expected to lose about <b>'+fmt(loss)+'</b> people.');
-$('days').textContent=fmt(Math.floor(elapsed/day))+tr(' 天',' days');$('hours').textContent=fmt(Math.floor(elapsed/3600000))+tr(' 小时',' hours');$('lost').textContent=fmt(count-living)+tr(' 人',' people');
-let lo=age,hi=age+120;for(let i=0;i<32;i++){const m=(lo+hi)/2;if(survival(m,y)>s/2)lo=m;else hi=m;}$('remain').textContent=(hi-age).toFixed(1)+tr(' 年',' years');draw();}
-function draw(){const svg=$('plot'),w=Math.max(240,svg.clientWidth),h=svg.clientHeight,L=36,R=w-15,T=40,B=h-32,max=Math.max(100,Math.ceil(age/10)*10),X=a=>L+a/max*(R-L),Y=s=>B-s*(B-T);
-let line='';for(let i=0;i<=max*4;i++){const a=i/4;line+=(i?'L':'M')+X(a).toFixed(2)+' '+Y(survival(a,y)).toFixed(2);}
-const a=hover===null?age:Math.min(max,hover),x=X(a),v=survival(a,y),py=Y(v),label=(hover===null?tr('现在 · ','Now · '):'')+Math.floor(a)+tr(' 岁',' yr')+' · '+(100*v).toFixed(1)+'%',tw=128,tx=Math.max(0,Math.min(w-tw,x-tw/2));
-svg.setAttribute('aria-label',label+tr('。左右方向键探索年龄。','. Use arrow keys to explore ages.'));
-svg.innerHTML='<defs><linearGradient id="wash" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b9382c" stop-opacity=".17"/><stop offset="1" stop-color="#b9382c" stop-opacity=".02"/></linearGradient></defs>'+
-[0,.5,.8,.9,1].map(s=>'<path d="M'+L+' '+Y(s)+'H'+R+'" stroke="#d8d1c5" stroke-dasharray="3 4"/><text x="'+(L-6)+'" y="'+(Y(s)+4)+'" text-anchor="end">'+s*100+'%</text>').join('')+
-'<path d="'+line+'L'+R+' '+B+'H'+L+'Z" fill="url(#wash)"/><path d="'+line+'" fill="none" stroke="#b9382c" stroke-width="2.5"/>'+
-[0,18,30,50,70,90,max].map(k=>'<text x="'+X(k)+'" y="'+(B+20)+'" text-anchor="middle">'+k+(k===0?tr(' 岁',' yr'):'')+'</text>').join('')+
-'<path d="M'+X(age)+' '+T+'V'+B+'" stroke="#b9382c" stroke-dasharray="4 4"/><circle cx="'+X(age)+'" cy="'+Y(survival(age,y))+'" r="5" fill="#b9382c" stroke="#f8f5ee" stroke-width="2"/><circle cx="'+x+'" cy="'+py+'" r="3" fill="#b9382c"/><rect x="'+tx+'" y="7" width="'+tw+'" height="23" rx="3" fill="#b9382c"/><text class="tag" x="'+(tx+tw/2)+'" y="23" text-anchor="middle">'+label+'</text>';}
-function choose(d){date=d;$('dob').value=d;hover=null;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===d.slice(0,4)));refresh();}
-for(const n of [1985,1990,1995,2000,2005,2010]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{const m=Number(date.slice(5,7)),d=Math.min(Number(date.slice(8)),new Date(n,m,0).getDate());choose(localISO(new Date(n,m-1,d)));};$('years').append(b);}
-$('dob').onchange=e=>{if(e.target.validity.valid)choose(e.target.value);else e.target.reportValidity();};$('dob').onblur=()=>{$('dob').value=date;};
-function language(en){english=en;document.documentElement.lang=en?'en':'zh-CN';document.title=tr('同日生','Same Day Alive');document.querySelectorAll('[data-en]').forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh);$('zh').setAttribute('aria-pressed',!en);$('en').setAttribute('aria-pressed',en);$('toast').textContent='';choose(date);}
-$('zh').onclick=()=>language(false);$('en').onclick=()=>language(true);
-const plot=$('plot');plot.onpointermove=e=>{hover=Math.round(Math.max(0,(e.clientX-plot.getBoundingClientRect().left-36)/(plot.clientWidth-51))*Math.max(100,Math.ceil(age/10)*10));draw();};plot.onpointerleave=plot.onblur=()=>{hover=null;draw();};plot.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();hover=Math.max(0,Math.min(Math.max(100,Math.ceil(age/10)*10),Math.round(hover??age)+(e.key==='ArrowLeft'?-1:1)));draw();}};
-$('share').onclick=async()=>{const msg=tr(date+'，全球约有 '+fmt(count)+' 人和我在同一天出生。今天，估算还有 '+fmt(living)+' 人与我同行。','On '+date+', about '+fmt(count)+' people were born worldwide. An estimated '+fmt(living)+' of us are still here today.');let ok=false;try{await navigator.clipboard.writeText(msg);ok=true;}catch{const t=document.createElement('textarea');t.value=msg;document.body.append(t);t.select();try{ok=document.execCommand('copy');}catch{}t.remove();if(!ok)window.prompt(tr('手动复制分享文案','Copy your share text'),msg);}
-clearTimeout(timer);$('toast').textContent=ok?tr('已复制','Copied'):'';timer=setTimeout(()=>$('toast').textContent='',2200);};
-language(false);window.addEventListener('resize',draw);setInterval(refresh,1000);
-</script></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080e1e" />
+    <title>同日生 · 同龄人生存报告 | Same Day Alive</title>
+    <meta
+      name="description"
+      content="在全球与你同日出生的人里，今天还有多少人与你同行？探索属于你的同龄人生存报告。"
+    />
+    <meta property="og:title" content="同日生 · Same Day Alive" />
+    <meta
+      property="og:description"
+      content="同一天来到世界的我们，还有多少人在一起走？"
+    />
+    <meta property="og:url" content="https://same-day-alive.vercel.app/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle fill='%230b182b' cx='24' cy='24' r='24'/%3E%3Ccircle fill='none' stroke='%23ffcc66' cx='24' cy='24' r='15' stroke-width='3'/%3E%3Cellipse fill='none' rx='7' ry='15' cx='24' cy='24' stroke='%232ce1ca' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav id="lang" dir="ltr" aria-label="Language"></nav>
+      <header>
+        <div>
+          <span class="brand" dir="ltr">◉ &nbsp; SAME DAY ALIVE</span>
+          <h1 id="title">同龄人<em>生存报告</em></h1>
+          <p data-t="intro"></p>
+        </div>
+        <svg class="globe" viewBox="0 0 180 135" aria-hidden="true">
+          <g
+            transform="translate(90 65) rotate(-23)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width=".85"
+          >
+            <circle r="52" />
+            <ellipse rx="35" ry="52" />
+            <ellipse rx="16" ry="52" />
+            <ellipse rx="52" ry="11" />
+            <path
+              d="M-46-24q46 19 92 0M-46 24q46 19 92 0M-34-39q34 12 68 0M-34 39q34 12 68 0"
+            />
+            <ellipse rx="80" ry="17" transform="rotate(-8)" stroke="#ffc65a" />
+            <circle cx="76" cy="-17" r="3" fill="#ffc65a" stroke="none" />
+          </g>
+        </svg>
+      </header>
+      <section class="population">
+        <span><i class="signal"></i><span data-t="global"></span></span
+        ><b id="total" dir="ltr">—</b>
+        <div>
+          <span data-t="born"></span> <strong id="births"></strong> ·
+          <span data-t="died"></span> <strong id="deaths"></strong> ·
+          <bdi id="net"></bdi>/s
+        </div>
+      </section>
+      <form id="entry" class="panel" novalidate>
+        <h2 data-t="dob"></h2>
+        <p data-t="private"></p>
+        <div class="fields">
+          <label
+            ><span data-t="y"></span
+            ><input
+              id="year"
+              type="number"
+              inputmode="numeric"
+              min="1920"
+              required
+          /></label>
+          <label
+            ><span data-t="m"></span
+            ><select id="month"></select
+          ></label>
+          <label
+            ><span data-t="d"></span
+            ><select id="date"></select
+          ></label>
+        </div>
+        <label class="fallback"
+          ><span data-t="picker"></span
+          ><input type="date" id="calendar" min="1920-01-01"
+        /></label>
+        <p id="error" role="alert" hidden></p>
+        <button class="generate"><span data-t="go"></span> <b>→</b></button>
+        <div class="samples">
+          <span data-t="try"></span><button type="button">1998-06-15</button
+          ><button type="button">1960-03-08</button
+          ><button type="button">2020-09-01</button
+          ><button type="button">2000-02-29</button>
+        </div>
+      </form>
+      <article id="report" hidden tabindex="-1">
+        <section class="panel welcome">
+          <div id="who"></div>
+          <div class="award" id="award"></div>
+          <h2 id="nickname"></h2>
+          <div id="traits"></div>
+        </section>
+        <div class="duo">
+          <section class="panel tall highlight">
+            <h3>🎂 <span data-t="same"></span></h3>
+            <output id="same" class="gold"></output>
+            <p id="sameMini"></p>
+            <div class="pairs">
+              <div><span data-t="original"></span><b id="initial"></b></div>
+              <div><span data-t="lost"></span><b id="lost"></b></div>
+              <div><span data-t="today"></span><b id="loss"></b></div>
+            </div>
+          </section>
+          <section class="panel">
+            <h3>📅 <span data-t="month"></span></h3>
+            <output id="mo"></output>
+            <p id="moMini"></p>
+          </section>
+          <section class="panel">
+            <h3>👥 <span data-t="year"></span></h3>
+            <output id="yr"></output>
+            <p id="yearMini"></p>
+            <p class="tick">
+              <span data-t="change"></span> <strong id="change"></strong>
+            </p>
+          </section>
+          <section class="panel tall">
+            <h3>✦ <span data-t="survival"></span></h3>
+            <output id="percent" class="gold"></output>
+            <div class="track"><div id="livebar"></div></div>
+            <div class="ends">
+              <div>
+                <span data-t="alive"></span> <strong id="livepct"></strong>
+              </div>
+              <div>
+                <span data-t="lost"></span> <strong id="lostpct"></strong>
+              </div>
+            </div>
+            <div id="graphText" class="pairtitle">
+              <b data-t="curve"></b><span id="point"></span>
+            </div>
+            <svg
+              id="plot"
+              tabindex="0"
+              role="slider"
+              aria-valuemin="0"
+              aria-valuemax="122"
+              aria-labelledby="graphText"
+              direction="ltr"
+            ></svg>
+          </section>
+          <section class="panel tall">
+            <h3>🌏 <span data-t="rank"></span></h3>
+            <output id="rank"></output>
+            <div class="track rank"><div id="rankbar"></div></div>
+            <div class="ends">
+              <div>
+                <span data-t="older"></span> <strong id="older"></strong>
+              </div>
+              <div>
+                <span data-t="younger"></span> <strong id="younger"></strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel tall">
+            <h3>⏱ <span data-t="lived"></span></h3>
+            <div id="life"></div>
+            <p>♥ 72/min &nbsp; · &nbsp; ≋ 15/min</p>
+          </section>
+          <section class="panel tall">
+            <h3>✧ <span data-t="last"></span></h3>
+            <output class="gold" id="last"></output>
+            <p data-t="scenario"></p>
+            <p><span data-t="median"></span> <strong id="median"></strong></p>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="actions">
+            <a id="share" target="_blank" rel="noopener noreferrer"
+              ><b>𝕏</b> <span data-t="share"></span></a
+            ><button id="copy" data-t="copy"></button
+            ><button id="save">↓ PNG</button>
+          </div>
+          <p role="status" id="copied" hidden></p>
+        </section>
+      </article>
+      <footer>
+        <p data-t="note"></p>
+        <div>
+          <a
+            href="https://population.un.org/wpp/"
+            target="_blank"
+            rel="noopener"
+            >UN WPP 2024</a
+          >
+          ·
+          <a
+            href="https://ourworldindata.org/grapher/births-and-deaths-projected-to-2100"
+            target="_blank"
+            rel="noopener"
+            >Our World in Data</a
+          >
+          · <a href="./classic.html">同日生 Classic</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
